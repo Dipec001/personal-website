@@ -36,6 +36,15 @@ const certs: Cert[] = [
     verifyUrl:
       "https://www.credly.com/badges/0cec883c-7223-4ce7-ac50-a138bb5b8309/public_url",
   },
+  {
+    name: "Kubernetes and Cloud Native Associate (KCNA)",
+    date: "May 2026",
+    issuer: "The Linux Foundation",
+    score: "90%",
+    badge: "/certs/kcna.png",
+    verifyUrl:
+      "https://www.credly.com/badges/78fccee3-2b88-4892-a650-b74a02ff0150/public_url",
+  },
 ];
 
 export default function Certifications() {
