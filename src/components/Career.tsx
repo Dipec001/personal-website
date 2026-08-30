@@ -24,10 +24,10 @@ const roles: Role[] = [
     company: "Kira AI",
     title: "Co-Founder & CTO",
     start: "Oct 2025",
-    end: "Present",
+    end: "Aug 2026",
     blurb:
-      "Built WhatsApp-native banking from zero. End-to-end ownership: application architecture, AWS cloud infrastructure, payment rails, and the operational tooling. 9,000+ users, ₦519M+ processed across 5 payment rails.",
-    status: "current",
+      "Built WhatsApp-native banking from zero. End-to-end ownership: application architecture, AWS cloud infrastructure, payment rails, and the operational tooling. 10,000+ users, ₦3B+ processed across 5 payment rails.",
+    status: "past",
     images: [
       {
         src: "/kira-speaking.jpg",

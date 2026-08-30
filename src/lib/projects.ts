@@ -57,8 +57,8 @@ export const projects: Project[] = [
     status: "in-production",
     role: "Co-Founder & CTO",
     metrics: [
-      "9,000+ users onboarded",
-      "₦519M+ processed in production",
+      "10,000+ users onboarded",
+      "₦3B+ processed in production",
       "Integrated 5 payment rails",
     ],
     stack: [

@@ -87,7 +87,7 @@ export default function AboutPage() {
             all inside a chat. No app install, no friction. As CTO I designed
             the platform from zero. That meant application architecture, cloud
             infrastructure on AWS, payment integrations, and the operational
-            tooling that keeps it all running. Today: 9,000+ users, ₦519M+
+            tooling that keeps it all running. The platform reached 10,000+ users and ₦3B+
             processed across five payment rails. Around the same time I joined
             Travi Mobile as a DevOps Engineer running production Kubernetes on
             AWS EKS; promoted to Senior three months later.
