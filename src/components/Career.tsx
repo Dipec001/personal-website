@@ -27,7 +27,7 @@ const roles: Role[] = [
     end: "Aug 2026",
     blurb:
       "Built WhatsApp-native banking from zero. End-to-end ownership: application architecture, AWS cloud infrastructure, payment rails, and the operational tooling. 10,000+ users, ₦3B+ processed across 5 payment rails.",
-    status: "past",
+    status: undefined,
     images: [
       {
         src: "/kira-speaking.jpg",
