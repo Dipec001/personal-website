@@ -9,25 +9,29 @@ const groups = [
     label: "Cloud",
     items: [
       "AWS EC2",
-      "ECS",
+      "ECS Fargate",
       "EKS",
       "RDS",
-      "Lambda",
+      "ElastiCache",
+      "ALB",
       "S3",
       "IAM",
       "VPC",
-      "Route 53",
       "Secrets Manager",
       "CloudWatch",
+      "SES",
+      "ECR",
+      "EFS",
+      "GCP Cloud Functions",
     ],
   },
   {
     label: "Infrastructure",
-    items: ["Linux", "Terraform", "Docker", "Kubernetes", "Helm", "ArgoCD", "Nginx"],
+    items: ["Linux", "Terraform", "Docker", "Kubernetes", "ArgoCD", "Nginx"],
   },
   {
     label: "Backend",
-    items: ["Django", "FastAPI"],
+    items: ["Django", "Django REST Framework", "FastAPI"],
   },
   {
     label: "Messaging",
@@ -35,15 +39,15 @@ const groups = [
   },
   {
     label: "Observability",
-    items: ["Prometheus", "Grafana", "Loki", "Sentry", "CloudWatch Logs"],
+    items: ["Prometheus", "Grafana", "Alertmanager", "Sentry", "Axiom", "CloudWatch Logs"],
   },
   {
     label: "CI/CD",
-    items: ["GitHub Actions"],
+    items: ["GitHub Actions", "ArgoCD"],
   },
   {
     label: "Databases",
-    items: ["PostgreSQL", "Redis", "MySQL"],
+    items: ["PostgreSQL", "Redis"],
   },
 ];
 

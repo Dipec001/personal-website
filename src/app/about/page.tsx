@@ -5,11 +5,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "DevOps & Backend Engineer based in Lagos. Co-Founder & CTO at Kira AI. The path, what I value, and what I'm interested in.",
+    "DevOps & Backend Engineer based in Lagos. Founder at Kolet. The path, what I value, and what I'm interested in.",
   openGraph: {
     title: "About · Divine Chukwu",
     description:
-      "DevOps & Backend Engineer based in Lagos. Co-Founder & CTO at Kira AI. The path, what I value, and what I'm interested in.",
+      "DevOps & Backend Engineer based in Lagos. Founder at Kolet. The path, what I value, and what I'm interested in.",
     url: "/about",
     type: "profile",
   },
@@ -28,8 +28,7 @@ export default function AboutPage() {
             Hey, I&apos;m Divine.
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            DevOps, Backend & Cloud Engineer. Co-Founder & CTO at Kira AI.
-            Senior DevOps Engineer at Travi Mobile. Based in Nigeria.
+            DevOps, Backend & Cloud Engineer. Founder at Kolet. Based in Nigeria.
           </p>
         </div>
         <div className="relative aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-2xl border border-card-border-strong shadow-2xl shadow-black/40 sm:max-w-[180px]">
@@ -56,13 +55,13 @@ export default function AboutPage() {
             it&apos;s polished.
           </p>
           <p>
-            While studying Computer &amp; Electronics Engineering at University
+            While studying Electronic Engineering at University
             of Nigeria, Nsukka, I co-founded{" "}
             <Link
               href="/projects"
               className="text-accent underline-offset-4 hover:underline"
             >
-              Y-Queue?
+              Y-Queue
             </Link>
             . Social-feed-driven food delivery, basically TikTok meets Uber
             Eats. I led backend and owned the AWS infrastructure it ran on.
@@ -84,13 +83,12 @@ export default function AboutPage() {
           <p>
             Late 2025 I co-founded <strong className="text-foreground">Kira AI</strong>
             , WhatsApp-native banking. Send money, pay bills, manage accounts,
-            all inside a chat. No app install, no friction. As CTO I designed
-            the platform from zero. That meant application architecture, cloud
-            infrastructure on AWS, payment integrations, and the operational
-            tooling that keeps it all running. The platform reached 10,000+ users and ₦3B+
-            processed across five payment rails. Around the same time I joined
-            Travi Mobile as a DevOps Engineer running production Kubernetes on
-            AWS EKS; promoted to Senior three months later.
+            all inside a chat. No app install, no friction. As co-founder I built
+            the payment integration layer across five Nigerian rails and delivered
+            application services on GCP Cloud Functions integrated with the WhatsApp
+            Cloud API. Two-person founding team. The platform reached 10,000+ users
+            and ₦3B+ processed in production. Around the same time I joined
+            Travi Mobile as a DevOps Engineer, running production Kubernetes on AWS EKS.
           </p>
           <p>
             Outside of that, I write. Two ongoing series,{" "}
@@ -155,7 +153,7 @@ export default function AboutPage() {
         </h2>
         <div className="mt-6 space-y-5 text-base leading-relaxed text-foreground/85">
           <p>
-            Co-Founder &amp; CTO at Kira AI.{" "}
+            Founder at Kolet.{" "}
             <strong className="text-foreground">
               I&apos;m happy to talk to teams working on:
             </strong>

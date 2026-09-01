@@ -35,7 +35,7 @@ const personSchema = {
   image: `${SITE_URL}/me.jpeg`,
   jobTitle: "DevOps, Backend & Cloud Engineer",
   description:
-    "DevOps, Backend & Cloud Engineer. Co-Founder & CTO at Kira AI. Builds production systems that actually work, cloud infrastructure, payment platforms, and the unsexy plumbing that keeps the lights on.",
+    "DevOps, Backend & Cloud Engineer. Founder at Kolet. Builds production systems that actually work, cloud infrastructure, payment platforms, and the unsexy plumbing that keeps the lights on.",
   email: "mailto:divine@divinechukwu.com",
   sameAs: [
     "https://www.linkedin.com/in/divine-chukwu-63bb04145/",
@@ -45,7 +45,7 @@ const personSchema = {
   ],
   worksFor: {
     "@type": "Organization",
-    name: "Kira AI",
+    name: "Kolet",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -61,7 +61,6 @@ const personSchema = {
     "Kubernetes",
     "Terraform",
     "Docker",
-    "Helm",
     "ArgoCD",
     "Python",
     "Django",

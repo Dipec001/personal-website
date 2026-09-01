@@ -22,13 +22,12 @@ export const projects: Project[] = [
       "A monitoring platform that watches services from outside and from inside. HTTP probes, heartbeat endpoints for cron jobs, multi-region checks, and a proper alerting story. Built like a real product, not a demo.",
     featured: true,
     status: "live",
-    liveUrl: "https://alivechecks.com",
     repoUrl: "https://github.com/Dipec001/uptime-monitor",
     metrics: [
       "40+ Prometheus metrics exposed",
       "Multi-AZ PostgreSQL on AWS RDS",
       "Terraform-managed infra end to end",
-      "ECS Fargate deployment with blue/green",
+      "Hybrid ECS deployment, rolling updates via GitHub Actions",
     ],
     stack: [
       "Django",
@@ -53,7 +52,7 @@ export const projects: Project[] = [
     name: "Kira AI",
     tagline: "WhatsApp-native banking platform.",
     description:
-      "Banking that meets people where they already are. Kira lets users open accounts, send money, and pay bills entirely through WhatsApp. No app install, no friction. Co-founded and built the platform from zero, owning application architecture, cloud infrastructure on AWS, payment integrations, and the operational tooling that keeps it all running.",
+      "Banking that meets people where they already are. Kira lets users open accounts, send money, and pay bills entirely through WhatsApp. No app install, no friction. Co-founded and built the platform from zero: payment integration layer across five Nigerian rails, application services on GCP Cloud Functions, and the operational tooling that kept it running.",
     status: "in-production",
     role: "Co-Founder & CTO",
     metrics: [
@@ -75,7 +74,7 @@ export const projects: Project[] = [
   },
   {
     slug: "y-queue",
-    name: "Y-Queue?",
+    name: "Y-Queue",
     tagline: "Social-feed food delivery. Acquired.",
     description:
       "Not your regular ordering app. Food delivery reimagined as social media. Think TikTok meets Uber Eats: food videos, likes, comments and restaurant pages drove discovery; tap a dish you want, place the order, drivers deliver in real time. I co-founded and led backend: the social graph and feed ranking, order routing, payment splits, dispatch, and the operational tooling that kept the marketplace running. Three hard problems in one product: content, marketplace, logistics. Successfully acquired.",

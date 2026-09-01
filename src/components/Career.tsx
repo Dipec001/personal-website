@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import SectionHeading from "./SectionHeading";
 
 type RoleImage = {
@@ -9,6 +10,7 @@ type RoleImage = {
 
 type Role = {
   company: string;
+  companyUrl?: string;
   title: string;
   start: string;
   end: string;
@@ -21,13 +23,23 @@ type Role = {
 
 const roles: Role[] = [
   {
+    company: "Kolet",
+    companyUrl: "https://heykolet.com",
+    title: "Founder & Engineer",
+    start: "2026",
+    end: "Present",
+    blurb:
+      "WhatsApp money service, live in Nigeria and Cameroon. Sole engineer. Design and operate the full production environment on AWS: ECS Fargate services separated per market, a dedicated ECS worker, RDS, and CloudWatch alarms, with all infrastructure managed in Terraform. Observability across Sentry, Axiom and CloudWatch. Automated CI/CD via GitHub Actions for staging with tag-based controlled releases to production.",
+    status: "current",
+  },
+  {
     company: "Kira AI",
     title: "Co-Founder & CTO",
     start: "Oct 2025",
     end: "Aug 2026",
+    location: "Two-person founding team",
     blurb:
-      "Built WhatsApp-native banking from zero. End-to-end ownership: application architecture, AWS cloud infrastructure, payment rails, and the operational tooling. 10,000+ users, ₦3B+ processed across 5 payment rails.",
-    status: undefined,
+      "Built the payment integration layer across five Nigerian rails (Paystack, Flutterwave, Monnify, 9PSB and Rubies) for a WhatsApp-native banking platform, architected so a single provider outage never stops a transfer. Delivered application services on GCP Cloud Functions integrated with the WhatsApp Cloud API for conversational banking flows. Two-person founding team. 10,000+ users and ₦3B+ processed in production.",
     images: [
       {
         src: "/kira-speaking.jpg",
@@ -43,14 +55,12 @@ const roles: Role[] = [
   },
   {
     company: "Travi Mobile Ltd",
-    title: "Senior DevOps Engineer",
+    title: "DevOps Engineer",
     start: "Oct 2025",
-    end: "Present",
+    end: "Aug 2026",
     location: "Remote",
     blurb:
-      "Production Kubernetes on AWS EKS, GitOps with ArgoCD, GitHub Actions CI/CD, Terraform-managed infrastructure, cost & performance optimization.",
-    status: "current",
-    note: "Promoted from DevOps Engineer · Jan 2026",
+      "Worked on the infrastructure for a transport and hospitality platform. Deployed and configured RabbitMQ inside a production Kubernetes cluster on AWS EKS running 10+ microservices, built reusable GitHub Actions CI/CD workflows adopted across services, wrote and modified Terraform across VPC, EKS, RDS and IAM, configured Nginx, debugged cluster and workload issues, and deployed through ArgoCD.",
   },
   {
     company: "Nanocodes Programming Limited",
@@ -82,22 +92,22 @@ const roles: Role[] = [
     status: "contract",
   },
   {
-    company: "Y-Queue?",
+    company: "Y-Queue",
     title: "Co-Founder & Lead Backend Engineer",
     start: "Aug 2022",
     end: "Nov 2025",
     location: "Nigeria · Remote",
     blurb:
-      "Co-founded a social-feed-driven food delivery platform (think TikTok meets Uber Eats). Owned backend and AWS infrastructure end-to-end: social graph, feed ranking, orders, payments, dispatch, and the cloud deployment that hosted it. 4,000+ users. Successfully acquired.",
+      "Co-founded a social-feed-driven food delivery platform. Sole owner of infrastructure and backend for three years, as the only engineer on either: provisioned and operated the full AWS environment, managed Linux hosts and Nginx, DNS and TLS, database backups, and cloud cost on a founder budget. Ran every deployment and every production incident as the only person on call. Architected the social graph and feed ranking, real-time order dispatch and multi-stakeholder marketplace logic. 4,000+ users. Acquired November 2025.",
     status: "acquired",
   },
 ];
 
 const education = {
   school: "University of Nigeria, Nsukka",
-  degree: "B.Eng., Computer & Electronics Engineering",
+  degree: "B.Eng., Electronic Engineering",
   start: "Sep 2017",
-  end: "Aug 2022",
+  end: "Nov 2023",
 };
 
 const statusBadge = (status: Role["status"]) => {
@@ -147,7 +157,18 @@ export default function Career() {
 
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h3 className="text-lg font-semibold text-foreground">
-                {role.company}
+                {role.companyUrl ? (
+                  <Link
+                    href={role.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors"
+                  >
+                    {role.company}
+                  </Link>
+                ) : (
+                  role.company
+                )}
               </h3>
               <span className="font-mono text-xs text-muted">
                 {role.start} — {role.end}
