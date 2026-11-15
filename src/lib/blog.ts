@@ -44,6 +44,8 @@ export type PostMeta = {
   tags?: string[];
   series?: SeriesSlug;
   linkedinUrl?: string;
+  /** Path under /public to a custom 1200x630 PNG preview card. */
+  ogImage?: string;
 };
 
 const BLOG_DIR = path.join(process.cwd(), "src", "content", "blog");
@@ -76,6 +78,7 @@ export function getPostMeta(slug: string): PostMeta | null {
     tags: data.tags ?? [],
     series: data.series,
     linkedinUrl: data.linkedinUrl,
+    ogImage: data.ogImage,
   };
 }
 

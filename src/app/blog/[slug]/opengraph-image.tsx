@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { SERIES, getPostMeta } from "@/lib/blog";
 
@@ -10,6 +12,15 @@ export default async function BlogPostOG(props: {
 }) {
   const { slug } = await props.params;
   const meta = getPostMeta(slug);
+
+  // A post can ship its own hand-made card (frontmatter `ogImage`).
+  if (meta?.ogImage) {
+    const file = path.join(process.cwd(), "public", meta.ogImage);
+    return new Response(new Uint8Array(await readFile(file)), {
+      headers: { "Content-Type": "image/png" },
+    });
+  }
+
   const series = meta?.series ? SERIES[meta.series] : null;
   const title = meta?.title ?? "Divine Chukwu";
 
