@@ -65,6 +65,15 @@ const components: MDXComponents = {
     </pre>
   ),
   hr: () => <hr className="my-10 border-card-border" />,
+  img: ({ alt, ...props }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      {...props}
+      alt={alt ?? ""}
+      loading="lazy"
+      className="my-6 w-full rounded-lg border border-card-border"
+    />
+  ),
   table: ({ children }) => (
     <div className="my-6 overflow-x-auto rounded-lg border border-card-border">
       <table className="w-full border-collapse text-sm">{children}</table>
