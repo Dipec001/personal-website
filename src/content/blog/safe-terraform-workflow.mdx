@@ -1,0 +1,124 @@
+---
+title: "A safe Terraform workflow for a team of one (and then many)"
+description: "Why terraform destroy ignores your deletion_protection change, why a failed destroy doesn't roll back, and the workflow that keeps it from hurting."
+date: "2026-12-11"
+series: "notes"
+tags: ["terraform", "aws", "rds", "iac"]
+---
+
+If you manage a database on AWS with Terraform, this one will probably catch you at some point. Deletion protection is on. You want to tear the thing down, so you change `deletion_protection = true` to `false` and run `terraform destroy`. And it fails:
+
+```text
+Error: deleting RDS DB Instance (lab-postgres): ... InvalidParameterCombination:
+Cannot delete protected DB Instance, please disable deletion protection and try again.
+```
+
+But you have just set it to `false`, so you would expect the destroy to go through. Why is AWS still refusing to delete it?
+
+I have known the answer to this for a while, and it still caught me again this morning while I was rebuilding a VPC and a Postgres database from scratch. Nobody runs `destroy` on production on purpose, so on its own this is only a lab annoyance. But the trap right behind it, that Terraform does not roll back when it fails halfway, applies to any production apply that deletes something. In this post I want to walk through why it happens, the worse thing that happens right after it, and how I set things up now so that it does not hurt.
+
+## Why destroy ignores your file
+
+Terraform keeps track of three things, and most of these surprises come from mixing them up:
+
+1. **Your code**: what you want, written in `.tf` files.
+2. **The state**: Terraform's record of what it created, with each resource's settings as they were last applied.
+3. **The real thing in AWS**: what actually exists right now.
+
+`terraform apply` is the step that pushes your code onto the real thing. `terraform destroy` doesn't do that. It just asks AWS to delete what's in the state. So when you flip `deletion_protection` to `false` in your code and go straight to `destroy`, the database in AWS still has protection on, because nothing has told AWS otherwise. So AWS refuses the request, and it is right to do so, because as far as AWS knows, the database is still protected.
+
+The fix is to add one step in between, so that AWS actually receives the change before you ask it to delete anything:
+
+1. Set `deletion_protection = false`.
+2. Run `terraform apply`, so AWS actually turns protection off. On my database this took 1 minute 38 seconds.
+3. Now run `terraform destroy`.
+
+It is annoying the first time it happens to you, but that is exactly what deletion protection is there for. Deleting a database should take two deliberate steps, so that it can never happen through one careless command.
+
+## The worse surprise: a failed destroy doesn't roll back
+
+Run `destroy` with protection still on and it doesn't fail straight away. Terraform deletes resources one at a time, in dependency order, so it works through part of the network before it ever reaches the database. Here's what that looks like on a real rebuild:
+
+```text
+module.vpc.aws_internet_gateway.gw: Destroying...
+module.vpc.aws_internet_gateway.gw: Destruction complete after 1s
+Error: deleting RDS DB Instance (lab-postgres): ... Cannot delete protected DB Instance
+```
+
+The error stopped Terraform, but nothing it had already deleted came back. When I then ran the apply to turn protection off, the summary gave it away:
+
+```text
+Apply complete! Resources: 10 added, 1 changed, 0 destroyed.
+```
+
+**10 added**: the failed destroy had deleted 10 resources, including the internet gateway and the public subnets, which came back with new IDs. The **1 changed** was the database itself.
+
+In a lab you can simply run `apply` again and rebuild what was lost. You would not run `destroy` on production on purpose, but a normal `apply` deletes things too: when you remove a resource from the code, or change a setting that forces Terraform to replace a resource, which by default it does by deleting the old one first. Those deletions run the same way, one by one, and if the apply fails halfway, nothing rolls back. That is the version of this problem that can hurt you in production, and it is why reading the plan for anything marked "destroy" matters so much.
+
+## A safe workflow, step by step
+
+### 1. Safe by default, unsafe only on purpose
+
+Deletion protection is on in the code. The variable's default is the safe value:
+
+```hcl
+variable "deletion_protection" {
+  type    = bool
+  default = true
+}
+```
+
+Only my lab turns it off, through a separate variables file:
+
+```hcl
+# lab.tfvars
+deletion_protection = false
+```
+
+The file name matters. Terraform automatically loads `terraform.tfvars` and anything ending in `.auto.tfvars` on every run. If you give the lab file one of those names, you have quietly made "unprotected" your default everywhere without noticing. A name like `lab.tfvars` only applies when you pass it on purpose:
+
+```bash
+terraform plan -var-file=lab.tfvars -out=out.tfplan
+```
+
+That way, if I forget something, production stays protected. The lab is only unprotected when I ask for it.
+
+### 2. Plan, save, read, apply that exact plan
+
+```bash
+terraform plan -out=out.tfplan
+terraform apply out.tfplan
+```
+
+`-out` saves the exact plan you reviewed. Applying the file applies that plan and nothing else, with no second "yes" prompt, because you've already read it. If the state changed between the plan and the apply, say someone else applied in the meantime, Terraform refuses the old plan instead of guessing. You plan again and read what's true now.
+
+It also tells you what you're about to touch. Before my first apply this morning, the plan said `1 to add`: only the database, because the network already existed. It is worth reading that one line every time, before you type yes.
+
+### 3. Time your rebuild
+
+I put `time` in front of each step:
+
+| Step | Time |
+| --- | --- |
+| Full rebuild from nothing (VPC + RDS) | 7 min 41 s |
+| RDS alone, on an existing VPC | 7 min 46 s |
+| Turn deletion protection off (apply) | 1 min 38 s |
+| Full destroy, in one go | 4 min 18 s |
+
+Two things stood out to me from these numbers. First, the database is almost the whole rebuild: the VPC, subnets and security groups take seconds. If you ever need to recover faster, the database is where to look, not the network. Second, these are create times for an empty database. Restoring real data from a backup is a different, usually longer, number, so time that separately. Until you have, you don't actually know how long you'd be down.
+
+## What changes when it's a team
+
+Everything above works for one person at a laptop. With a team, the same ideas move into CI so that no one depends on remembering them:
+
+- **Every pull request gets a plan**, posted where reviewers can read it. The plan becomes part of the code review, not something one person glanced at in their terminal.
+- **Nobody applies from a laptop.** Apply runs in CI, from the reviewed plan, and only after someone approves it.
+- **State is shared and locked**, in a remote backend, so two people can't apply over each other. I already keep state in S3 with locking. It matters even alone: a killed apply can leave a lock behind, and that lock is what stops a second run from corrupting the state.
+
+Wiring that up in GitHub Actions, with a plan on every pull request and a gated apply, is the next post.
+
+## In short
+
+1. **Destroy acts on what is in AWS, not on what is in your file.** If you change a setting like deletion protection, apply that change first before you rely on it.
+2. **A failed destroy does not roll back.** Whatever it deleted before the failure stays deleted, so make sure that deleting the important things always takes two deliberate steps.
+3. **Read the plan, save it, and apply exactly that plan**, and time your rebuild. That way you know what you are about to change, and you know how long you would be down if you had to rebuild.
