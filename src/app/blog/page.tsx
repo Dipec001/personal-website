@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { SERIES, getAllPosts, getSeriesWithCounts } from "@/lib/blog";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog · AWS Daily with Divine, K8s with Divine, Notes",
   description:
     "Writing from Divine Chukwu, AWS Daily with Divine, K8s with Divine, and long-form notes on building production systems.",

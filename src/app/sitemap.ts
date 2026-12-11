@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERIES, getAllPosts } from "@/lib/blog";
 
-const SITE_URL = "https://divinechukwu.com";
+const SITE_URL = "https://www.divinechukwu.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

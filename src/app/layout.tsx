@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://divinechukwu.com";
+const SITE_URL = "https://www.divinechukwu.com";
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -129,7 +129,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Divine Chukwu", url: SITE_URL }],
   creator: "Divine Chukwu",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,

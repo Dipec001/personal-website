@@ -29,6 +29,7 @@ export async function generateMetadata(props: {
   return {
     title: series.name,
     description: series.description,
+    alternates: { canonical: `/blog/series/${slug}` },
     openGraph: {
       title: series.name,
       description: series.description,

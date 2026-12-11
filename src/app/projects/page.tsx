@@ -4,6 +4,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projects",
   description:
     "Production systems Divine Chukwu has built and shipped, uptime monitoring, fintech, and queue management.",

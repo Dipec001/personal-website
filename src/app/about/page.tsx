@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "DevOps & Backend Engineer based in Lagos. Founder at Kolet. The path, what I value, and what I'm interested in.",
